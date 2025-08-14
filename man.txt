@@ -1,0 +1,67 @@
+NAME
+    Salata Ustaları ve Toptancı (Çok İş Parçacıklı Senkronizasyon Problemi)
+
+SYNOPSIS
+    ./program -i <toptanci_talimat_dosyasi>
+
+DESCRIPTION
+    Bu program, 6 salata ustası ve 1 toptancı arasında POSIX thread'ler ve semaforlarla
+    senkronize edilmiş bir "salata üretim simülasyonu" gerçekleştirir. Toptancı, dosyadan
+    okuduğu en az 10 satırlık malzeme çiftlerini ustalara teslim eder; ustalar ise eksik malzemeleri
+    havuzdan alıp salataları hazırlar. Tüm senkronizasyon POSIX semaforları ile sağlanır.
+
+USAGE
+    gcc -pthread -o program Grup4_salata.c
+    ./program -i instructions.txt
+
+ARGUMENTS
+    -i  <toptanci_talimat_dosyasi>
+        Toptancının teslim edeceği malzeme çiftlerini içeren dosyanın yolu.
+        Dosya en az 10 satır içermeli ve her satırda iki farklı harf bulunmalıdır.
+        Harfler: Y (yağ), T (tuz), L (limon), S (sebze).
+
+EXAMPLE
+    $ program -i tests/valid.txt
+    usta1 yağ ve tuz için bekliyor.
+    usta2 yağ ve sebze için bekliyor.
+    usta3 yağ ve limon için bekliyor.
+    usta4 tuz ve sebze için bekliyor.
+    usta5 tuz ve limon için bekliyor.
+    usta6 sebze ve limon için bekliyor.
+    toptancı yağ ve tuz teslim ediyor.
+    toptancı salatayı bekliyor.
+    usta6 yağ aldı.
+    usta6 tuz aldı.
+    usta6 salatayı hazırlıyor.
+    usta6 salatayı toptancıya teslim etti.
+    toptancı salatayı aldı ve satmaya gitti.
+    usta6 sebze ve limon için bekliyor.
+    … (dosyadaki tüm satırlar için benzer çıktı)
+
+NOTES
+    - Toptancı aynı çiftleri tekrar teslim ederse, ilgili usta yeniden salata hazırlar.
+    - Her usta "bekliyor" mesajını yalnızca başta ve her teslimat sonrası yeniden yazar.
+    - Çalıştırma sırası, her çalıştırmada scheduler’a bağlı olarak değişebilir.
+
+ERRORS
+    Geçersiz argüman veya dosya açılamadı → stderr üzerinden anlamlı mesaj yazdırılır ve EXIT_FAILURE yapılır.
+    Satır sayısı < 10 → “Hata: en az 10 satır gerekli” yazdırılıp çıkış yapılır.
+    Bellek Sızıntısı Testi: valgrind --leak-check=full ./program -i tests/instructions.txt
+    Zombi Kontrolü: ps -e -o ppid,pid,stat,cmd | grep program
+    (Kontroller sonucu hiçbir hataya rastlanmamıştır.)
+
+IMPLEMENTATION DETAILS
+    - Ustalar, senkronizasyon için sadece POSIX semaforlarını kullanır.
+    - Hiçbir zombi süreç veya bellek sızıntısı yoktur (valgrind ile test edilmiştir).
+    - Dinamik bellek (havuz yapısı) ve semaforlar program sonunda serbest bırakılır.
+    - Tüm ustalar aynı fonksiyonu (ustaci_routine) paylaşır.
+    - Toptancı, ustaların sayısını bilmez, genel semafor mantığıyla çalışır.
+
+AUTHORS
+    GrupNo: 4
+    Muhammed Kumcu - 170422008
+    Muhammed Cüneyt Eriş - 170421032
+    MHD Abdu Azız Nwazı - 170422996
+
+COPYRIGHT
+    2025 BLM3010 Sistem Programlama Dönem Projesi
