@@ -53,9 +53,4 @@ toptancı salatayı aldı ve satmaya gitti.
 - Eksik veya yanlış argüman → kullanım bilgisi yazdırılır.
 - Satır sayısı < 10 → hata mesajı verilir ve çıkış yapılır.
 
-## Yazarlar
-- Muhammed Kumcu — 170422008
-- Muhammed Cüneyt Eriş — 170421032
-- MHD Abdu Azız Nwazı — 170422996
-
 © 2025 BLM3010 Sistem Programlama Dönem Projesi

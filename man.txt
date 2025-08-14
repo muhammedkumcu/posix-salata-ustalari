@@ -60,8 +60,6 @@ IMPLEMENTATION DETAILS
 AUTHORS
     GrupNo: 4
     Muhammed Kumcu - 170422008
-    Muhammed Cüneyt Eriş - 170421032
-    MHD Abdu Azız Nwazı - 170422996
 
 COPYRIGHT
     2025 BLM3010 Sistem Programlama Dönem Projesi
